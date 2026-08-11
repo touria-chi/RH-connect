@@ -28,6 +28,10 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
+    @Builder.Default
+    private boolean mustChangePassword = true;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
