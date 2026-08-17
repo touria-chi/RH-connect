@@ -36,8 +36,17 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  // Appelé après un changement de mot de passe réussi
+  const setUserMustChangePassword = (value) => {
+    setUser((prev) => {
+      const updated = { ...prev, mustChangePassword: value };
+      localStorage.setItem('user', JSON.stringify(updated));
+      return updated;
+    });
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, logout, loading, setUserMustChangePassword }}>
       {children}
     </AuthContext.Provider>
   );

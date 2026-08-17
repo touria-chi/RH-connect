@@ -3,6 +3,7 @@ package com.ocp.sirh.dto.request;
 import com.ocp.sirh.entity.User;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
@@ -18,5 +19,6 @@ public class CreateUserRequest {
     @NotBlank(message = "L'email est obligatoire")
     private String email;
 
+    @NotNull(message = "Le rôle est obligatoire")
     private User.Role role;
 }

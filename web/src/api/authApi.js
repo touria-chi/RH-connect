@@ -12,8 +12,3 @@ export const changePassword = async (currentPassword, newPassword) => {
   });
   return response.data;
 };
-
-export const createUser = async (userData) => {
-  const response = await axiosInstance.post('/auth/users', userData);
-  return response.data;
-};
