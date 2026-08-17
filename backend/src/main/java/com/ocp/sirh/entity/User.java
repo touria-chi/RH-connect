@@ -32,6 +32,10 @@ public class User {
     @Builder.Default
     private boolean mustChangePassword = true;
 
+    @Column(nullable = false)
+    @Builder.Default
+    private boolean active = true;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
